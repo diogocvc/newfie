@@ -1,0 +1,433 @@
+import { useState, useEffect, useRef } from 'react';
+import { X, ZoomIn } from 'lucide-react';
+import Group1 from '../imports/Group11/Group11';
+import '../styles/animations.css';
+import solutionDesignImage from '../imports/image-2.png';
+import aceleraiLogo from '../imports/image-3.png';
+import contraLogo from '../imports/image-4.png';
+import caioPepeImage from '../imports/image-5.png';
+import cardanoLogo from '../imports/cardano.png';
+import cartesiLogo from '../imports/cartesi.png';
+import einsteinLogo from '../imports/einstein.png';
+import fractalLogo from '../imports/fractal.png';
+import globoLogo from '../imports/globo.png';
+import mouraLogo from '../imports/moura.png';
+import realioLogo from '../imports/realio.png';
+import sebrae1Logo from '../imports/sebrae-1.png';
+import sebraeLogo from '../imports/sebrae.png';
+import uniftecLogo from '../imports/uniftec.png';
+import unisaLogo from '../imports/unisa.png';
+import yazigiLogo from '../imports/yazigi.png';
+import contactBgImage from '../imports/image-6.png';
+
+const navItems = [
+  { label: 'Sobre', id: 'sobre' },
+  { label: 'Solution Design', id: 'solution-design' },
+  { label: 'Os Newfies', id: 'os-newfies' },
+  { label: 'Parceiros', id: 'parceiros' },
+  { label: 'Clientes', id: 'clientes' },
+  { label: 'Contato', id: 'contato' },
+];
+
+const clientLogos = [
+  cardanoLogo, cartesiLogo, einsteinLogo, fractalLogo,
+  globoLogo, mouraLogo, realioLogo, sebrae1Logo,
+  sebraeLogo, uniftecLogo, unisaLogo, yazigiLogo,
+];
+
+export default function App() {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+
+      const sections = navItems.map((i) => i.id);
+      const scrollPosition = window.scrollY + 120;
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const { offsetTop, offsetHeight } = element;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fadeInUp');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('[data-parallax]').forEach((el) => observer.observe(el));
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 88;
+      const elementPosition = element.getBoundingClientRect().top;
+      window.scrollTo({
+        top: elementPosition + window.pageYOffset - offset,
+        behavior: 'smooth',
+      });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#EEF4F8]">
+      {/* Header */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-[#EEF4F8]/90 backdrop-blur-xl shadow-[0_1px_0_rgba(10,37,60,0.06)]'
+            : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="flex items-center justify-between h-20 lg:h-24">
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="font-[Syne] font-bold text-2xl lg:text-[28px] text-[#0A253C] tracking-tight hover:text-[#BB8A3E] transition-colors"
+            >
+              Newfie
+            </button>
+            <nav className="hidden md:flex items-center gap-1">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                    activeSection === item.id
+                      ? 'text-[#0A253C] bg-[#0A253C]/8'
+                      : 'text-[#0A253C]/60 hover:text-[#0A253C] hover:bg-[#0A253C]/5'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero - Video Banner */}
+      <section className="relative pt-20 lg:pt-24">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="relative w-full aspect-video bg-white rounded-2xl lg:rounded-[32px] overflow-hidden border border-[#0A253C]/8 shadow-sm group">
+            <iframe
+              className="absolute inset-0 w-[110%] h-[110%] -left-[5%] -top-[5%] pointer-events-none"
+              src="https://www.youtube.com/embed/pkQBGT4a0jc?autoplay=1&mute=1&loop=1&playlist=pkQBGT4a0jc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autohide=1&enablejsapi=0&widget_referrer=https://newfie.studio"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Hero - Content */}
+      <section className="relative py-20 lg:py-28 overflow-hidden">
+        <div className="absolute right-0 top-0 w-[60%] h-full opacity-20 pointer-events-none">
+          <Group1 />
+        </div>
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16 relative z-10">
+          <div className="max-w-[1600px] mx-auto" data-parallax>
+            <div className="mb-6">
+              <span className="text-[#BB8A3E] text-xs tracking-[0.2em] uppercase font-semibold">
+                Estúdio de Soluções Corporativas
+              </span>
+            </div>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-16">
+              <div className="lg:col-span-7">
+                <h1 className="font-[Syne] font-bold text-[#0A253C] leading-[1.05] text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(3.5rem,5.5vw,5.5rem)] tracking-tight">
+                  Uma proposta para lidar com o futuro no presente.
+                </h1>
+              </div>
+              <div className="lg:col-span-5 flex flex-col justify-end">
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed max-w-xl">
+                  Vasculhar esse vasto campo de desafios, experiências e descobertas em busca de soluções para problemas complexos.
+                </p>
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed max-w-xl mt-4">
+                  Como se sabe, mar calmo nunca fez bom marinheiro: em todo processo de resolução de problema, ao contrário do que muitos pensam, é da restrição que nasce a solução. Para bom solucionador, ruído é dica.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sobre Section */}
+      <section id="sobre" className="py-20 lg:py-28">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="space-y-12 lg:space-y-16" data-parallax>
+            <div className="max-w-3xl">
+              <span className="text-[#0A253C]/40 text-xs tracking-[0.2em] uppercase font-semibold mb-4 block">
+                Estratégia aplicada
+              </span>
+              <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(2rem,4vw,3.5rem)] lg:text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.1] tracking-tight">
+                Academia + Estúdio + Mercado
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+              <div className="group bg-white rounded-2xl lg:rounded-[28px] p-8 lg:p-12 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <div className="w-10 h-10 rounded-full bg-[#BB8A3E]/10 flex items-center justify-center mb-6">
+                  <div className="w-4 h-4 rounded-full bg-[#BB8A3E]" />
+                </div>
+                <h3 className="font-[Syne] font-semibold text-xl lg:text-2xl text-[#0A253C] mb-4">
+                  O que fazemos
+                </h3>
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed">
+                  Ciência aplicada no desenho de estratégias customizadas de negócio.
+                </p>
+              </div>
+
+              <div className="group bg-white rounded-2xl lg:rounded-[28px] p-8 lg:p-12 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <div className="w-10 h-10 rounded-full bg-[#BB8A3E]/10 flex items-center justify-center mb-6">
+                  <div className="w-4 h-4 rounded-full bg-[#BB8A3E]" />
+                </div>
+                <h3 className="font-[Syne] font-semibold text-xl lg:text-2xl text-[#0A253C] mb-4">
+                  Como fazemos
+                </h3>
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed">
+                  Detecção, desenho e solução de problemas corporativos baseado em 3 eixos essenciais: formação de recursos humanos, redesenho de processos e integração tecnológica.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution Design Section */}
+      <section id="solution-design" className="py-20 lg:py-28 bg-white">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="flex flex-col items-center gap-10 lg:gap-14" data-parallax>
+            <div className="text-center max-w-2xl">
+              <span className="text-[#BB8A3E] text-xs tracking-[0.2em] uppercase font-semibold block mb-4">
+                by Newfie
+              </span>
+              <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(2.5rem,4.5vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)] leading-[1.08] tracking-tight">
+                Solution Design
+              </h2>
+            </div>
+
+            <div className="w-full max-w-5xl relative group cursor-pointer">
+              <div
+                onClick={() => window.innerWidth < 1024 && setIsImageExpanded(true)}
+                className="relative rounded-2xl overflow-hidden border border-[#0A253C]/8"
+              >
+                <img src={solutionDesignImage} alt="Solution Design Diagram" className="w-full h-auto" />
+                <div className="lg:hidden absolute top-4 right-4 w-12 h-12 rounded-full bg-[#0A253C]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ZoomIn className="w-5 h-5 text-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {isImageExpanded && (
+          <div
+            className="fixed inset-0 bg-[#0A253C]/95 z-50 flex items-center justify-center p-4 lg:p-8"
+            onClick={() => setIsImageExpanded(false)}
+          >
+            <button
+              onClick={() => setIsImageExpanded(false)}
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
+            >
+              <X className="w-6 h-6 text-white" />
+            </button>
+            <img
+              src={solutionDesignImage}
+              alt="Solution Design Diagram"
+              className="max-w-full max-h-full object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        )}
+      </section>
+
+      {/* Os Newfies Section */}
+      <section id="os-newfies" className="py-20 lg:py-28 bg-[#0A253C]">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center" data-parallax>
+            <div className="flex items-center justify-center order-2 lg:order-1">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-[#BB8A3E]/10 rounded-[32px] blur-2xl" />
+                <img src={caioPepeImage} alt="Caio Pepe" className="relative w-[85%] mx-auto lg:w-full h-auto rounded-2xl lg:rounded-[28px]" />
+              </div>
+            </div>
+
+            <div className="space-y-8 order-1 lg:order-2">
+              <span className="text-[#BB8A3E] text-xs tracking-[0.2em] uppercase font-semibold">
+                Os Newfies
+              </span>
+              <div>
+                <h2 className="font-[Syne] font-bold text-[#EEF4F8] text-[clamp(2.5rem,4.5vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)] leading-[1.08] tracking-tight mb-3">
+                  Caio Peppe
+                </h2>
+                <p className="text-[#BB8A3E] text-lg lg:text-xl font-medium">
+                  Solucionador-chefe
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  'PHD em História Política pela Universidade de Passo Fundo',
+                  'Mestre em Administração pela UFPE',
+                  'Professor de graduação e pós-graduação no Brasil e no exterior',
+                  'Larga experiência como gestor de projetos em países como Brasil, Angola, Canadá e EUA',
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#BB8A3E] mt-2.5 flex-shrink-0" />
+                    <p className="text-[#EEF4F8]/80 text-base lg:text-lg leading-relaxed">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Parceiros Section */}
+      <section id="parceiros" className="py-20 lg:py-28">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="space-y-12 lg:space-y-16" data-parallax>
+            <div className="max-w-3xl">
+              <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(1.5rem,3vw,2.5rem)] lg:text-[clamp(2rem,3.5vw,3.5rem)] leading-[1.15] tracking-tight">
+                Integração estratégica entre tecnologia, branding e inteligência aplicada.
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+              <div className="group bg-white rounded-2xl lg:rounded-[28px] p-8 lg:p-12 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <div className="h-12 lg:h-16 flex items-center mb-6">
+                  <img src={aceleraiLogo} alt="Acelerai" className="h-full w-auto object-contain" />
+                </div>
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed">
+                  Desenvolvemos Provas de Conceito (PoCs) de modelos LLM, dashboards analíticos avançados e diagnósticos de maturidade digital.
+                </p>
+              </div>
+
+              <div className="group bg-white rounded-2xl lg:rounded-[28px] p-8 lg:p-12 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <div className="h-12 lg:h-16 flex items-center mb-6">
+                  <img src={contraLogo} alt="Contra" className="h-full w-auto object-contain" />
+                </div>
+                <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed">
+                  Branding estratégico, campanhas de lançamento e comunicação institucional de alta performance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clientes Section */}
+      <section id="clientes" className="py-20 lg:py-28 bg-[#0A253C]">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="space-y-12 lg:space-y-16" data-parallax>
+            <div className="max-w-2xl">
+              <span className="text-[#BB8A3E] text-xs tracking-[0.2em] uppercase font-semibold block mb-4">
+                Clientes
+              </span>
+              <h2 className="font-[Syne] font-bold text-[#EEF4F8] text-[clamp(2rem,4vw,3.5rem)] lg:text-[clamp(2.5rem,4.5vw,4.5rem)] leading-[1.08] tracking-tight">
+                Já desbravaram com a gente
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+              {clientLogos.map((logo, i) => (
+                <div
+                  key={i}
+                  className="group aspect-[3/2] bg-white/[0.03] hover:bg-white/[0.08] rounded-xl lg:rounded-2xl flex items-center justify-center p-6 lg:p-8 border border-white/[0.06] hover:border-[#BB8A3E]/20 transition-all duration-500"
+                >
+                  <img
+                    src={logo}
+                    alt={`Cliente ${i + 1}`}
+                    className="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-all duration-500"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contato Section */}
+      <section id="contato" className="py-20 lg:py-28">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20" data-parallax>
+            <div className="relative bg-cover bg-center bg-no-repeat rounded-2xl lg:rounded-[28px] p-8 lg:p-12 min-h-[300px] lg:min-h-[400px] flex flex-col justify-end" style={{ backgroundImage: `url(${contactBgImage})` }}>
+              <div className="absolute inset-0 rounded-2xl lg:rounded-[28px] bg-gradient-to-t from-[#EEF4F8]/80 via-[#EEF4F8]/20 to-transparent" />
+              <div className="relative z-10">
+                <span className="text-[#0A253C]/50 text-xs tracking-[0.2em] uppercase font-semibold block mb-3">
+                  Contato
+                </span>
+                <h2 className="font-[Syne] font-bold text-[#0A253C] leading-[1] text-[clamp(2.5rem,6vw,5rem)] lg:text-[clamp(4rem,8vw,8rem)] tracking-tight">
+                  Be a Newfie
+                </h2>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-center space-y-4 lg:space-y-5">
+              <div className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">Telefone + Whatsapp</p>
+                <p className="text-[#0A253C] text-lg lg:text-xl font-medium">+55 11 9-8987-3481</p>
+              </div>
+
+              <div className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+                <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">E-mail</p>
+                <p className="text-[#0A253C] text-lg lg:text-xl font-medium">caio.peppe@newfie.studio</p>
+              </div>
+
+              <div
+                className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500 cursor-pointer"
+                onClick={() => window.open('https://www.linkedin.com/company/newfie-est%C3%BAdio-de-solu%C3%A7%C3%B5es-corporativas', '_blank')}
+              >
+                <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">LinkedIn</p>
+                <p className="text-[#0A253C] text-lg lg:text-xl font-medium">newfie-estúdio-de-soluções-corporativas</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-20 lg:mt-28 pt-8 lg:pt-12 border-t border-[#0A253C]/8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-[#0A253C]/40 text-sm">
+                &copy; 2026 Newfie. Todos os direitos reservados.
+              </p>
+              <div className="flex items-center gap-6">
+                <button className="text-[#0A253C]/40 hover:text-[#0A253C] text-sm transition-colors">
+                  Privacidade
+                </button>
+                <button className="text-[#0A253C]/40 hover:text-[#0A253C] text-sm transition-colors">
+                  Termos
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
