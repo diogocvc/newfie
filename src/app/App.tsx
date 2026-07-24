@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { X, ZoomIn } from 'lucide-react';
+import { X, ZoomIn, Menu } from 'lucide-react';
 import Group1 from '../imports/Group11/Group11';
 import '../styles/animations.css';
 import solutionDesignImage from '../imports/image-2.png';
@@ -30,15 +30,25 @@ const navItems = [
 ];
 
 const clientLogos = [
-  cardanoLogo, cartesiLogo, einsteinLogo, fractalLogo,
-  globoLogo, mouraLogo, realioLogo, sebrae1Logo,
-  sebraeLogo, uniftecLogo, unisaLogo, yazigiLogo,
+  { src: cardanoLogo, name: 'Cardano' },
+  { src: cartesiLogo, name: 'Cartesi' },
+  { src: einsteinLogo, name: 'Einstein' },
+  { src: fractalLogo, name: 'Fractal' },
+  { src: globoLogo, name: 'Globo' },
+  { src: mouraLogo, name: 'Moura' },
+  { src: realioLogo, name: 'Realio' },
+  { src: sebrae1Logo, name: 'SEBRAE' },
+  { src: sebraeLogo, name: 'SEBRAE' },
+  { src: uniftecLogo, name: 'UNIFTEC' },
+  { src: unisaLogo, name: 'UNISA' },
+  { src: yazigiLogo, name: 'Yázigi' },
 ];
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [isImageExpanded, setIsImageExpanded] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,6 +69,14 @@ export default function App() {
         }
       }
     };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-parallax]').forEach((el) => {
+      if (!prefersReducedMotion) {
+        el.classList.add('animate-ready');
+      }
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -83,6 +101,7 @@ export default function App() {
   }, []);
 
   const scrollToSection = (id: string) => {
+    setIsMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
       const offset = 88;
@@ -108,16 +127,43 @@ export default function App() {
           <div className="flex items-center justify-between h-20 lg:h-24">
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="font-[Syne] font-bold text-2xl lg:text-[28px] text-[#0A253C] tracking-tight hover:text-[#BB8A3E] transition-colors"
+              className="font-[Syne] font-bold text-2xl lg:text-[28px] text-[#0A253C] tracking-tight hover:text-[#BB8A3E] transition-colors focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none rounded-lg"
             >
               Newfie
             </button>
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden md:flex items-center gap-1" role="navigation" aria-label="Menu principal">
               {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none ${
+                    activeSection === item.id
+                      ? 'text-[#0A253C] bg-[#0A253C]/8'
+                      : 'text-[#0A253C]/60 hover:text-[#0A253C] hover:bg-[#0A253C]/5'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+            <button
+              className="md:hidden p-2 rounded-lg text-[#0A253C] hover:bg-[#0A253C]/5 transition-colors focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-expanded={isMobileMenuOpen}
+              aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            >
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-[#EEF4F8]/95 backdrop-blur-xl border-t border-[#0A253C]/8">
+            <nav className="max-w-[1600px] mx-auto px-6 sm:px-8 py-4 flex flex-col gap-1" role="navigation" aria-label="Menu mobile">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`px-4 py-3 rounded-xl text-left text-sm font-medium transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none ${
                     activeSection === item.id
                       ? 'text-[#0A253C] bg-[#0A253C]/8'
                       : 'text-[#0A253C]/60 hover:text-[#0A253C] hover:bg-[#0A253C]/5'
@@ -128,13 +174,13 @@ export default function App() {
               ))}
             </nav>
           </div>
-        </div>
+        )}
       </header>
 
       {/* Hero - Video Banner */}
       <section className="relative pt-20 lg:pt-24">
-        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
-          <div className="relative w-full aspect-video bg-white rounded-2xl lg:rounded-[32px] overflow-hidden border border-[#0A253C]/8 shadow-sm group">
+        <div className="px-0 lg:px-16">
+          <div className="relative w-full aspect-video bg-white rounded-none lg:rounded-[32px] overflow-hidden border-0 lg:border lg:border-[#0A253C]/8 shadow-none lg:shadow-sm group">
             <iframe
               className="absolute inset-0 w-[110%] h-[110%] -left-[5%] -top-[5%] pointer-events-none"
               src="https://www.youtube.com/embed/pkQBGT4a0jc?autoplay=1&mute=1&loop=1&playlist=pkQBGT4a0jc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autohide=1&enablejsapi=0&widget_referrer=https://newfie.studio"
@@ -182,7 +228,7 @@ export default function App() {
       <section id="sobre" className="py-20 lg:py-28">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
           <div className="space-y-12 lg:space-y-16" data-parallax>
-            <div className="max-w-3xl">
+            <div>
               <span className="text-[#0A253C]/40 text-xs tracking-[0.2em] uppercase font-semibold mb-4 block">
                 Estratégia aplicada
               </span>
@@ -233,10 +279,19 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="w-full max-w-5xl relative group cursor-pointer">
+            <div className="w-full relative group cursor-pointer">
               <div
+                role="button"
+                tabIndex={0}
                 onClick={() => window.innerWidth < 1024 && setIsImageExpanded(true)}
-                className="relative rounded-2xl overflow-hidden border border-[#0A253C]/8"
+                onKeyDown={(e) => {
+                  if ((e.key === 'Enter' || e.key === ' ') && window.innerWidth < 1024) {
+                    e.preventDefault();
+                    setIsImageExpanded(true);
+                  }
+                }}
+                className="relative rounded-2xl overflow-hidden border border-[#0A253C]/8 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
+                aria-label="Expandir diagrama Solution Design"
               >
                 <img src={solutionDesignImage} alt="Solution Design Diagram" className="w-full h-auto" />
                 <div className="lg:hidden absolute top-4 right-4 w-12 h-12 rounded-full bg-[#0A253C]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -249,14 +304,23 @@ export default function App() {
 
         {isImageExpanded && (
           <div
-            className="fixed inset-0 bg-[#0A253C]/95 z-50 flex items-center justify-center p-4 lg:p-8"
+            className="fixed inset-0 bg-white/95 z-50 flex items-center justify-center p-4 lg:p-8"
             onClick={() => setIsImageExpanded(false)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setIsImageExpanded(false);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Diagrama Solution Design ampliado"
+            tabIndex={-1}
+            ref={(el) => el && el.focus()}
           >
             <button
               onClick={() => setIsImageExpanded(false)}
-              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-[#0A253C]/10 hover:bg-[#0A253C]/20 flex items-center justify-center transition-all duration-300 focus-visible:ring-2 focus-visible:ring-[#0A253C] focus-visible:outline-none"
+              aria-label="Fechar diagrama ampliado"
             >
-              <X className="w-6 h-6 text-white" />
+              <X className="w-6 h-6 text-[#0A253C]" />
             </button>
             <img
               src={solutionDesignImage}
@@ -314,7 +378,7 @@ export default function App() {
       <section id="parceiros" className="py-20 lg:py-28">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
           <div className="space-y-12 lg:space-y-16" data-parallax>
-            <div className="max-w-3xl">
+            <div>
               <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(1.5rem,3vw,2.5rem)] lg:text-[clamp(2rem,3.5vw,3.5rem)] leading-[1.15] tracking-tight">
                 Integração estratégica entre tecnologia, branding e inteligência aplicada.
               </h2>
@@ -363,8 +427,8 @@ export default function App() {
                   className="group aspect-[3/2] bg-white/[0.03] hover:bg-white/[0.08] rounded-xl lg:rounded-2xl flex items-center justify-center p-6 lg:p-8 border border-white/[0.06] hover:border-[#BB8A3E]/20 transition-all duration-500"
                 >
                   <img
-                    src={logo}
-                    alt={`Cliente ${i + 1}`}
+                    src={logo.src}
+                    alt={logo.name}
                     className="w-full h-full object-contain opacity-70 group-hover:opacity-100 transition-all duration-500"
                   />
                 </div>
@@ -377,10 +441,11 @@ export default function App() {
       {/* Contato Section */}
       <section id="contato" className="py-20 lg:py-28">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20" data-parallax>
-            <div className="relative bg-cover bg-center bg-no-repeat rounded-2xl lg:rounded-[28px] p-8 lg:p-12 min-h-[300px] lg:min-h-[400px] flex flex-col justify-end" style={{ backgroundImage: `url(${contactBgImage})` }}>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start" data-parallax>
+            <div className="relative rounded-2xl lg:rounded-[28px] overflow-hidden min-h-[400px] lg:min-h-[500px]">
+              <img src={contactBgImage} alt="Contato" className="absolute inset-0 w-full h-full object-contain" />
               <div className="absolute inset-0 rounded-2xl lg:rounded-[28px] bg-gradient-to-t from-[#EEF4F8]/80 via-[#EEF4F8]/20 to-transparent" />
-              <div className="relative z-10">
+              <div className="relative z-10 h-full flex flex-col justify-end p-8 lg:p-12">
                 <span className="text-[#0A253C]/50 text-xs tracking-[0.2em] uppercase font-semibold block mb-3">
                   Contato
                 </span>
@@ -391,23 +456,31 @@ export default function App() {
             </div>
 
             <div className="flex flex-col justify-center space-y-4 lg:space-y-5">
-              <div className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+              <a
+                href="tel:+5511989873481"
+                className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
+              >
                 <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">Telefone + Whatsapp</p>
                 <p className="text-[#0A253C] text-lg lg:text-xl font-medium">+55 11 9-8987-3481</p>
-              </div>
+              </a>
 
-              <div className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500">
+              <a
+                href="mailto:caio.peppe@newfie.studio"
+                className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
+              >
                 <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">E-mail</p>
                 <p className="text-[#0A253C] text-lg lg:text-xl font-medium">caio.peppe@newfie.studio</p>
-              </div>
+              </a>
 
-              <div
-                className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500 cursor-pointer"
-                onClick={() => window.open('https://www.linkedin.com/company/newfie-est%C3%BAdio-de-solu%C3%A7%C3%B5es-corporativas', '_blank')}
+              <a
+                href="https://www.linkedin.com/company/newfie-est%C3%BAdio-de-solu%C3%A7%C3%B5es-corporativas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-white rounded-2xl lg:rounded-[24px] p-6 lg:p-8 border border-[#0A253C]/8 hover:border-[#BB8A3E]/30 hover:shadow-lg hover:shadow-[#BB8A3E]/5 transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
               >
                 <p className="text-[#0A253C]/40 text-xs tracking-wide uppercase font-semibold mb-2">LinkedIn</p>
                 <p className="text-[#0A253C] text-lg lg:text-xl font-medium">newfie-estúdio-de-soluções-corporativas</p>
-              </div>
+              </a>
             </div>
           </div>
 

@@ -19,10 +19,29 @@
 }
 
 [data-parallax] {
-  opacity: 0;
-  transform: translateY(40px);
   transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-parallax].animate-ready {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-parallax] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-fadeInUp {
+    animation: none !important;
+  }
+
+  .animate-fadeIn {
+    animation: none !important;
+  }
 }
 
 .scrollbar-hide {
