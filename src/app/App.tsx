@@ -26,6 +26,7 @@ const navItems = [
   { label: 'Os Newfies', id: 'os-newfies' },
   { label: 'Parceiros', id: 'parceiros' },
   { label: 'Clientes', id: 'clientes' },
+  { label: 'FAQ', id: 'faq' },
   { label: 'Contato', id: 'contato' },
 ];
 
@@ -184,10 +185,11 @@ export default function App() {
             <iframe
               className="absolute inset-0 w-[110%] h-[110%] -left-[5%] -top-[5%] pointer-events-none"
               src="https://www.youtube.com/embed/pkQBGT4a0jc?autoplay=1&mute=1&loop=1&playlist=pkQBGT4a0jc&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&cc_load_policy=0&autohide=1&enablejsapi=0&widget_referrer=https://newfie.studio"
-              title="YouTube video player"
+              title="Newfie - Estúdio de Soluções Corporativas"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"
+              loading="lazy"
             />
           </div>
         </div>
@@ -208,7 +210,7 @@ export default function App() {
             <div className="grid lg:grid-cols-12 gap-8 lg:gap-16">
               <div className="lg:col-span-7">
                 <h1 className="font-[Syne] font-bold text-[#0A253C] leading-[1.05] text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(3.5rem,5.5vw,5.5rem)] tracking-tight">
-                  Uma proposta para lidar com o futuro no presente.
+                  Soluções Corporativas Estratégicas para Empresas
                 </h1>
               </div>
               <div className="lg:col-span-5 flex flex-col justify-end">
@@ -246,7 +248,7 @@ export default function App() {
                   O que fazemos
                 </h3>
                 <p className="text-[#0A253C]/70 text-base lg:text-lg leading-relaxed">
-                  Ciência aplicada no desenho de estratégias customizadas de negócio.
+                  Ciência aplicada no desenho de estratégias customizadas de negócio. Atuamos em gestão corporativa, treinamento e formação de equipes, integração tecnológica com IA, redesenho de processos e comunicação corporativa.
                 </p>
               </div>
 
@@ -277,6 +279,9 @@ export default function App() {
               <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(2.5rem,4.5vw,4rem)] lg:text-[clamp(3rem,5vw,5rem)] leading-[1.08] tracking-tight">
                 Solution Design
               </h2>
+              <p className="text-[#0A253C]/60 text-sm mt-3">
+                Desenho de Soluções Estratégicas
+              </p>
             </div>
 
             <div className="w-full relative group cursor-pointer">
@@ -293,7 +298,7 @@ export default function App() {
                 className="relative rounded-2xl overflow-hidden border border-[#0A253C]/8 focus-visible:ring-2 focus-visible:ring-[#BB8A3E] focus-visible:outline-none"
                 aria-label="Expandir diagrama Solution Design"
               >
-                <img src={solutionDesignImage} alt="Solution Design Diagram" className="w-full h-auto" />
+                <img src={solutionDesignImage} alt="Solution Design Diagram" className="w-full h-auto" loading="lazy" />
                 <div className="lg:hidden absolute top-4 right-4 w-12 h-12 rounded-full bg-[#0A253C]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <ZoomIn className="w-5 h-5 text-white" />
                 </div>
@@ -339,7 +344,7 @@ export default function App() {
             <div className="flex items-center justify-center order-2 lg:order-1">
               <div className="relative">
                 <div className="absolute -inset-4 bg-[#BB8A3E]/10 rounded-[32px] blur-2xl" />
-                <img src={caioPepeImage} alt="Caio Pepe" className="relative w-[85%] mx-auto lg:w-full h-auto rounded-2xl lg:rounded-[28px]" />
+                <img src={caioPepeImage} alt="Caio Peppe" className="relative w-[85%] mx-auto lg:w-full h-auto rounded-2xl lg:rounded-[28px]" loading="lazy" />
               </div>
             </div>
 
@@ -438,19 +443,73 @@ export default function App() {
         </div>
       </section>
 
+      {/* FAQ Section */}
+      <section id="faq" className="py-20 lg:py-28 bg-white">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
+          <div className="max-w-3xl mx-auto" data-parallax>
+            <div className="text-center mb-12 lg:mb-16">
+              <span className="text-[#BB8A3E] text-xs tracking-[0.2em] uppercase font-semibold block mb-4">
+                Perguntas Frequentes
+              </span>
+              <h2 className="font-[Syne] font-bold text-[#0A253C] text-[clamp(2rem,4vw,3.5rem)] lg:text-[clamp(2.5rem,4.5vw,4rem)] leading-[1.1] tracking-tight">
+                Dúvidas sobre nossos serviços
+              </h2>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-[#EEF4F8] rounded-2xl p-6 lg:p-8">
+                <h3 className="font-[Syne] font-semibold text-lg text-[#0A253C] mb-3">
+                  Quais serviços a Newfie oferece?
+                </h3>
+                <p className="text-[#0A253C]/70 text-base leading-relaxed">
+                  Oferecemos soluções corporativas em gestão empresarial, treinamento e formação de equipes, integração tecnológica com inteligência artificial, redesenho de processos e comunicação corporativa.
+                </p>
+              </div>
+
+              <div className="bg-[#EEF4F8] rounded-2xl p-6 lg:p-8">
+                <h3 className="font-[Syne] font-semibold text-lg text-[#0A253C] mb-3">
+                  Para quem são os serviços da Newfie?
+                </h3>
+                <p className="text-[#0A253C]/70 text-base leading-relaxed">
+                  Trabalhamos com empresas de médio e grande porte, sistemas de educação e redes de escolas que buscam soluções estratégicas para desafios corporativos complexos.
+                </p>
+              </div>
+
+              <div className="bg-[#EEF4F8] rounded-2xl p-6 lg:p-8">
+                <h3 className="font-[Syne] font-semibold text-lg text-[#0A253C] mb-3">
+                  Como funciona o processo de trabalho?
+                </h3>
+                <p className="text-[#0A253C]/70 text-base leading-relaxed">
+                  Iniciamos com uma reunião para entender os desafios do seu negócio. A partir daí, desenhamos estratégias customizadas baseadas em ciência, combinando formação de pessoas, processos e tecnologia.
+                </p>
+              </div>
+
+              <div className="bg-[#EEF4F8] rounded-2xl p-6 lg:p-8">
+                <h3 className="font-[Syne] font-semibold text-lg text-[#0A253C] mb-3">
+                  Como agendar uma reunião?
+                </h3>
+                <p className="text-[#0A253C]/70 text-base leading-relaxed">
+                  Entre em contato pelo telefone +55 11 9-8987-3481 (WhatsApp) ou pelo e-mail caio.peppe@newfie.studio. Também é possível acessar nosso LinkedIn.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Contato Section */}
       <section id="contato" className="py-20 lg:py-28">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-16">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start" data-parallax>
             <div className="relative rounded-2xl lg:rounded-[28px] overflow-hidden min-h-[400px] lg:min-h-[500px]">
-              <img src={contactBgImage} alt="Contato" className="absolute inset-0 w-full h-full object-contain" />
+              <img src={contactBgImage} alt="Contato" className="absolute inset-0 w-full h-full object-contain" loading="lazy" />
               <div className="absolute inset-0 rounded-2xl lg:rounded-[28px] bg-gradient-to-t from-[#EEF4F8]/80 via-[#EEF4F8]/20 to-transparent" />
               <div className="relative z-10 h-full flex flex-col justify-end p-8 lg:p-12">
                 <span className="text-[#0A253C]/50 text-xs tracking-[0.2em] uppercase font-semibold block mb-3">
                   Contato
                 </span>
                 <h2 className="font-[Syne] font-bold text-[#0A253C] leading-[1] text-[clamp(2.5rem,6vw,5rem)] lg:text-[clamp(4rem,8vw,8rem)] tracking-tight">
-                  Be a Newfie
+                  Seja um Newfie
                 </h2>
               </div>
             </div>
