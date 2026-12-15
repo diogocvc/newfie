@@ -6,6 +6,8 @@ import solutionDesignImage from '../imports/image-2.png';
 import aceleraiLogo from '../imports/image-3.png';
 import contraLogo from '../imports/image-4.png';
 import caioPepeImage from '../imports/image-5.png';
+import atitusLogo from '../imports/atitus.png';
+import belasArtesLogo from '../imports/belas-artes.png';
 import cardanoLogo from '../imports/cardano.png';
 import cartesiLogo from '../imports/cartesi.png';
 import einsteinLogo from '../imports/einstein.png';
@@ -15,6 +17,7 @@ import mouraLogo from '../imports/moura.png';
 import realioLogo from '../imports/realio.png';
 import sebrae1Logo from '../imports/sebrae-1.png';
 import sebraeLogo from '../imports/sebrae.png';
+import suhaiLogo from '../imports/suhai.png';
 import uniftecLogo from '../imports/uniftec.png';
 import unisaLogo from '../imports/unisa.png';
 import yazigiLogo from '../imports/yazigi.png';
@@ -31,6 +34,8 @@ const navItems = [
 ];
 
 const clientLogos = [
+  { src: atitusLogo, name: 'Atitus' },
+  { src: belasArtesLogo, name: 'Belas Artes' },
   { src: cardanoLogo, name: 'Cardano' },
   { src: cartesiLogo, name: 'Cartesi' },
   { src: einsteinLogo, name: 'Einstein' },
@@ -40,6 +45,7 @@ const clientLogos = [
   { src: realioLogo, name: 'Realio' },
   { src: sebrae1Logo, name: 'SEBRAE' },
   { src: sebraeLogo, name: 'SEBRAE' },
+  { src: suhaiLogo, name: 'Suhai' },
   { src: uniftecLogo, name: 'UNIFTEC' },
   { src: unisaLogo, name: 'UNISA' },
   { src: yazigiLogo, name: 'Yázigi' },
